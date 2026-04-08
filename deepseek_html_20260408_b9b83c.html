@@ -1,0 +1,1758 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>MY EBOOK BOOST | Plataforma Premium de E-books</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg: #FFFFFF;
+      --surface: #F5F5FF;
+      --surface-2: #F8F8FE;
+      --text: #19172C;
+      --muted: #6E6A86;
+      --purple: #4B2FD4;
+      --blue: #00C2FF;
+      --lilac: #7B5FFF;
+      --green: #18B668;
+      --orange: #F59E0B;
+      --red: #EF4444;
+      --border: rgba(75, 47, 212, 0.10);
+      --shadow: 0 18px 45px rgba(58, 39, 145, 0.10);
+      --shadow-soft: 0 10px 24px rgba(58, 39, 145, 0.08);
+      --grad: linear-gradient(135deg, #4B2FD4 0%, #7B5FFF 45%, #00C2FF 100%);
+      --grad-dark: linear-gradient(135deg, #1a1535 0%, #2a2266 45%, #4B2FD4 100%);
+      --nav-h: 70px;
+      --bottom-nav-h: 70px;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    button {
+      font: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    .container {
+      width: min(calc(100% - 40px), 1240px);
+      margin: 0 auto;
+    }
+
+    /* Screens */
+    .screen {
+      display: none;
+      min-height: 100vh;
+      padding-bottom: calc(var(--bottom-nav-h) + 20px);
+    }
+    .screen.active {
+      display: block;
+    }
+
+    /* Header */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(18px);
+      background: rgba(255,255,255,0.92);
+      border-bottom: 1px solid var(--border);
+      height: var(--nav-h);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 100%;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--grad);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .brand-copy strong {
+      font-family: 'Sora', sans-serif;
+      font-size: 0.9rem;
+      display: block;
+    }
+    .brand-copy span {
+      font-size: 0.7rem;
+      color: var(--muted);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 8px;
+    }
+
+    .nav-link {
+      padding: 8px 20px;
+      border-radius: 40px;
+      font-weight: 600;
+      color: #5a5576;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .nav-link:hover, .nav-link.active {
+      background: var(--surface);
+      color: var(--purple);
+    }
+
+    .nav-actions {
+      display: flex;
+      gap: 12px;
+    }
+
+    /* Buttons */
+    .btn-primary {
+      background: var(--grad);
+      color: white;
+      padding: 10px 24px;
+      border-radius: 40px;
+      font-weight: 700;
+      box-shadow: 0 8px 20px rgba(75, 47, 212, 0.25);
+      transition: all 0.2s;
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      background: white;
+      color: var(--purple);
+      padding: 10px 24px;
+      border-radius: 40px;
+      font-weight: 700;
+      border: 1px solid rgba(75, 47, 212, 0.2);
+      transition: all 0.2s;
+    }
+    .btn-secondary:hover {
+      background: var(--surface);
+    }
+
+    .btn-ghost {
+      padding: 10px 20px;
+      border-radius: 40px;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .btn-ghost:hover {
+      background: var(--surface);
+    }
+
+    .btn-icon {
+      width: 44px;
+      height: 44px;
+      background: var(--surface);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+    }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: var(--bottom-nav-h);
+      background: rgba(255,255,255,0.96);
+      backdrop-filter: blur(18px);
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      z-index: 40;
+    }
+
+    .bnav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      padding: 8px 20px;
+      border-radius: 30px;
+      color: var(--muted);
+      font-size: 0.7rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .bnav-item .icon {
+      font-size: 1.3rem;
+    }
+    .bnav-item.active {
+      color: var(--purple);
+      background: rgba(75, 47, 212, 0.08);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 40px 0;
+      background: radial-gradient(circle at 10% 0%, rgba(123,95,255,0.08), transparent 50%);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 0.9fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .hero-card {
+      background: rgba(255,255,255,0.9);
+      border-radius: 32px;
+      padding: 32px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+
+    .eyebrow {
+      display: inline-block;
+      padding: 8px 16px;
+      background: rgba(75, 47, 212, 0.08);
+      border-radius: 40px;
+      color: var(--purple);
+      font-weight: 800;
+      font-size: 0.8rem;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-family: 'Sora', sans-serif;
+      font-size: clamp(2rem, 4vw, 3.5rem);
+      line-height: 1.05;
+      letter-spacing: -0.04em;
+      margin-bottom: 20px;
+    }
+
+    .gradient-text {
+      background: var(--grad);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      color: var(--muted);
+      line-height: 1.7;
+      margin-bottom: 24px;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    .stat {
+      background: white;
+      padding: 16px;
+      border-radius: 20px;
+      border: 1px solid rgba(75, 47, 212, 0.06);
+      box-shadow: var(--shadow-soft);
+    }
+    .stat strong {
+      font-family: 'Sora', sans-serif;
+      font-size: 1.4rem;
+      display: block;
+      color: var(--purple);
+    }
+    .stat span {
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
+
+    /* Hero Visual */
+    .hero-visual {
+      position: relative;
+      min-height: 450px;
+    }
+    .orbit-bg {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(123,95,255,0.08), rgba(0,194,255,0.05));
+      border-radius: 40px;
+      border: 1px solid var(--border);
+    }
+    .floating-card {
+      position: absolute;
+      background: white;
+      border-radius: 20px;
+      padding: 12px 16px;
+      box-shadow: var(--shadow);
+    }
+    .book-float {
+      width: 150px;
+      background: var(--grad);
+      color: white;
+    }
+    .b1 { top: 20px; left: 20px; transform: rotate(-5deg); }
+    .b2 { top: 130px; right: 20px; transform: rotate(6deg); background: linear-gradient(135deg, #1a1535, #4B2FD4, #00C2FF); }
+    .badge1 { bottom: 100px; left: 10px; }
+    .badge2 { top: 80px; right: 10px; }
+    .dashboard-mock {
+      position: absolute;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 240px;
+      background: rgba(255,255,255,0.96);
+      backdrop-filter: blur(12px);
+      border-radius: 20px;
+      padding: 14px;
+    }
+
+    /* Section */
+    section {
+      padding: 40px 0;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .section-title {
+      font-family: 'Sora', sans-serif;
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      letter-spacing: -0.03em;
+    }
+
+    /* Carousel */
+    .carousel {
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: minmax(280px, 1fr);
+      gap: 20px;
+      overflow-x: auto;
+      scroll-snap-type: x proximity;
+      padding-bottom: 12px;
+    }
+    .carousel::-webkit-scrollbar {
+      height: 6px;
+    }
+    .carousel::-webkit-scrollbar-thumb {
+      background: rgba(75,47,212,0.2);
+      border-radius: 10px;
+    }
+
+    .category-card {
+      border-radius: 28px;
+      padding: 28px;
+      color: white;
+      scroll-snap-align: start;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+    .category-card:hover {
+      transform: translateY(-6px);
+    }
+    .category-icon {
+      width: 56px;
+      height: 56px;
+      background: rgba(255,255,255,0.2);
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      margin-bottom: 20px;
+    }
+    .category-card h3 {
+      font-family: 'Sora', sans-serif;
+      font-size: 1.2rem;
+      margin-bottom: 8px;
+    }
+    .category-card p {
+      font-size: 0.85rem;
+      opacity: 0.9;
+      line-height: 1.5;
+    }
+
+    /* Products Grid */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .product-card {
+      background: white;
+      border-radius: 24px;
+      border: 1px solid var(--border);
+      overflow: hidden;
+      transition: all 0.2s;
+      box-shadow: var(--shadow-soft);
+      cursor: pointer;
+    }
+    .product-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow);
+    }
+
+    .product-cover {
+      aspect-ratio: 0.75;
+      padding: 20px;
+      display: flex;
+      align-items: flex-end;
+      color: white;
+      position: relative;
+      overflow: hidden;
+    }
+    .product-cover::before {
+      content: "";
+      position: absolute;
+      width: 120px;
+      height: 120px;
+      background: rgba(255,255,255,0.15);
+      border-radius: 50%;
+      top: -40px;
+      right: -40px;
+    }
+
+    .product-info {
+      padding: 16px;
+    }
+
+    .badge-sm {
+      display: inline-block;
+      padding: 4px 10px;
+      background: rgba(75,47,212,0.1);
+      border-radius: 20px;
+      font-size: 0.7rem;
+      font-weight: 800;
+      color: var(--purple);
+      margin-bottom: 8px;
+    }
+
+    .product-info h3 {
+      font-size: 0.95rem;
+      margin-bottom: 6px;
+    }
+    .product-info p {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+      line-height: 1.5;
+    }
+
+    .price-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .price {
+      font-family: 'Sora', sans-serif;
+      font-weight: 800;
+      color: var(--purple);
+      font-size: 1.1rem;
+    }
+
+    /* CTA Banner */
+    .cta-banner {
+      background: var(--grad-dark);
+      border-radius: 32px;
+      padding: 48px;
+      color: white;
+    }
+    .cta-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+    .cta-content h2 {
+      font-family: 'Sora', sans-serif;
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      margin-bottom: 12px;
+    }
+
+    /* Footer */
+    .footer {
+      border-top: 1px solid var(--border);
+      padding: 32px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    /* Detail */
+    .detail-layout {
+      display: grid;
+      grid-template-columns: 0.8fr 1.2fr;
+      gap: 40px;
+      margin: 24px 0;
+    }
+    .detail-cover {
+      border-radius: 32px;
+      min-height: 460px;
+      padding: 32px;
+      display: flex;
+      align-items: flex-end;
+      color: white;
+      position: relative;
+      overflow: hidden;
+    }
+    .feature-list {
+      margin: 24px 0;
+    }
+    .feature-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    /* Checkout */
+    .checkout-grid {
+      display: grid;
+      grid-template-columns: 1fr 0.9fr;
+      gap: 30px;
+    }
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px;
+      background: var(--surface);
+      border-radius: 20px;
+      margin-bottom: 12px;
+    }
+    .coupon-input {
+      width: 100%;
+      padding: 12px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      margin: 12px 0;
+      font-family: inherit;
+    }
+    .payment-option {
+      padding: 14px;
+      border: 2px solid rgba(75,47,212,0.1);
+      border-radius: 16px;
+      margin-bottom: 8px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 600;
+    }
+    .payment-option.selected {
+      border-color: var(--purple);
+      background: rgba(75,47,212,0.05);
+    }
+
+    /* Auth */
+    .auth-container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 560px;
+      background: white;
+      border-radius: 32px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+    .auth-side {
+      background: var(--grad-dark);
+      padding: 48px;
+      color: white;
+    }
+    .auth-form {
+      padding: 48px;
+    }
+    .form-group {
+      margin-bottom: 20px;
+    }
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+    .form-group input {
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      font-family: inherit;
+    }
+    .form-group input:focus {
+      outline: none;
+      border-color: var(--purple);
+    }
+
+    /* Profile */
+    .profile-header {
+      background: var(--grad-dark);
+      border-radius: 32px;
+      padding: 32px;
+      color: white;
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      margin-bottom: 32px;
+      flex-wrap: wrap;
+    }
+    .avatar {
+      width: 100px;
+      height: 100px;
+      background: rgba(255,255,255,0.2);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      position: relative;
+      cursor: pointer;
+    }
+    .avatar-edit {
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      background: white;
+      border-radius: 50%;
+      width: 32px;
+      height: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--purple);
+    }
+    .profile-stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .stat-card {
+      background: var(--surface);
+      border-radius: 20px;
+      padding: 20px;
+      text-align: center;
+    }
+    .stat-card strong {
+      font-family: 'Sora', sans-serif;
+      font-size: 1.8rem;
+      color: var(--purple);
+      display: block;
+    }
+    .menu-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px;
+      background: var(--surface);
+      border-radius: 16px;
+      margin-bottom: 8px;
+      cursor: pointer;
+    }
+    .menu-item:hover {
+      background: rgba(75,47,212,0.08);
+    }
+
+    /* Reader */
+    .reader-container {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 32px 24px 100px;
+    }
+    .reader-chapter {
+      font-family: 'Sora', sans-serif;
+      font-size: 1.8rem;
+      margin-bottom: 24px;
+    }
+    .reader-text {
+      line-height: 1.9;
+      font-size: 1.05rem;
+      color: #2c2844;
+    }
+    .reader-text p {
+      margin-bottom: 20px;
+    }
+    .reader-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: white;
+      border-top: 1px solid var(--border);
+      padding: 16px 24px;
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      z-index: 20;
+    }
+    .progress-bar {
+      position: fixed;
+      top: var(--nav-h);
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: rgba(75,47,212,0.1);
+      z-index: 45;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--grad);
+      width: 0%;
+      transition: width 0.3s;
+    }
+
+    /* Modal */
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.5);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 20px;
+    }
+    .modal.open {
+      display: flex;
+    }
+    .modal-content {
+      background: white;
+      border-radius: 32px;
+      max-width: 500px;
+      width: 100%;
+      padding: 28px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 90px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #1a1535;
+      color: white;
+      padding: 12px 24px;
+      border-radius: 60px;
+      font-weight: 600;
+      opacity: 0;
+      transition: all 0.3s;
+      z-index: 200;
+      pointer-events: none;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 60px;
+    }
+    .empty-state span {
+      font-size: 3rem;
+      display: block;
+      margin-bottom: 16px;
+    }
+
+    .text-link {
+      color: var(--purple);
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    @media (max-width: 1000px) {
+      .hero-grid, .detail-layout, .checkout-grid, .auth-container {
+        grid-template-columns: 1fr;
+      }
+      .products-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .nav-links {
+        display: none;
+      }
+    }
+    @media (max-width: 700px) {
+      .products-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .hero-stats {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 500px) {
+      .products-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Header -->
+<header class="nav">
+  <div class="container nav-inner">
+    <div class="brand" onclick="App.navigate('home')">
+      <div class="brand-mark">
+        <svg width="24" height="24" viewBox="0 0 32 32" fill="none"><path d="M6 9.5C6 8.12 7.12 7 8.5 7H15.2C17.25 7 19.05 7.83 20.4 9.18L21.3 10.08C22.18 10.96 23.38 11.46 24.63 11.46H26V24.4C26 25.28 25.28 26 24.4 26H18.9C17.2 26 15.56 25.36 14.31 24.21L13.7 23.64C12.84 22.84 11.7 22.4 10.53 22.4H6V9.5Z" stroke="white" stroke-width="2"/><path d="M14 10.2V23" stroke="white" stroke-width="2"/></svg>
+      </div>
+      <div class="brand-copy"><strong>MY EBOOK BOOST</strong><span>Plataforma Premium</span></div>
+    </div>
+    <div class="nav-links">
+      <button class="nav-link" onclick="App.navigate('home')">Home</button>
+      <button class="nav-link" onclick="App.navigate('categories')">Categorias</button>
+      <button class="nav-link" onclick="App.navigate('library')">Biblioteca</button>
+      <button class="nav-link" onclick="App.navigate('favorites')">Favoritos</button>
+    </div>
+    <div class="nav-actions" id="navActions"></div>
+  </div>
+</header>
+
+<!-- Bottom Nav -->
+<div class="bottom-nav">
+  <button class="bnav-item" onclick="App.navigate('home')"><span class="icon">🏠</span><span>Home</span></button>
+  <button class="bnav-item" onclick="App.navigate('categories')"><span class="icon">📚</span><span>Categorias</span></button>
+  <button class="bnav-item" onclick="App.navigate('library')"><span class="icon">📖</span><span>Biblioteca</span></button>
+  <button class="bnav-item" onclick="App.navigate('favorites')"><span class="icon">❤️</span><span>Favoritos</span></button>
+  <button class="bnav-item" onclick="App.navigate('profile')"><span class="icon">👤</span><span>Perfil</span></button>
+</div>
+
+<!-- Progress Bar for Reader -->
+<div class="progress-bar" id="globalProgressBar" style="display: none;"><div class="progress-fill" id="globalProgressFill"></div></div>
+
+<!-- ========== SCREENS ========== -->
+
+<!-- HOME -->
+<div class="screen active" id="screen-home">
+  <section class="hero">
+    <div class="container">
+      <div class="hero-grid">
+        <div class="hero-card">
+          <div class="eyebrow">✦ Plataforma definitiva de e-books premium</div>
+          <h1>Evolua em qualquer área da sua vida <span class="gradient-text">em um só lugar</span></h1>
+          <p>Acesse e-books práticos para crescer em carreira, saúde, dinheiro e conhecimento. Uma experiência moderna e profissional.</p>
+          <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+            <button class="btn-primary" onclick="App.navigate('categories')">Explorar E-books</button>
+            <button class="btn-secondary" onclick="document.getElementById('catalog-section').scrollIntoView({behavior:'smooth'})">Ver Catálogo</button>
+          </div>
+          <div class="hero-stats">
+            <div class="stat"><strong>60+</strong><span>E-books premium</span></div>
+            <div class="stat"><strong>6</strong><span>Áreas de evolução</span></div>
+            <div class="stat"><strong>4.9★</strong><span>Experiência premium</span></div>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="orbit-bg"></div>
+          <div class="floating-card book-float b1"><small>Tecnologia</small><strong>IA na Prática</strong></div>
+          <div class="floating-card book-float b2"><small>Negócios</small><strong>Marketing que Vende</strong></div>
+          <div class="floating-card badge1"><span>🏆</span><div><strong>Top Plataforma</strong></div></div>
+          <div class="floating-card badge2"><span>⭐</span><div><strong>Conteúdo Prático</strong></div></div>
+          <div class="dashboard-mock"><div><strong>Seu próximo avanço</strong></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px;"><div>📊 +12h leitura</div><div>🏆 Top 10 área</div></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section><div class="container"><div class="section-header"><div><div class="eyebrow">Explore por área</div><h2 class="section-title">Escolha sua próxima evolução</h2></div></div><div class="carousel" id="homeCategories"></div></div></section>
+
+  <section id="catalog-section"><div class="container"><div class="section-header"><div><div class="eyebrow">Em Alta</div><h2 class="section-title">E-books que estão chamando atenção</h2></div></div><div class="products-grid" id="homeProducts"></div></div></section>
+
+  <section><div class="container"><div class="cta-banner"><div class="cta-content"><div><h2>Comece sua jornada de evolução hoje</h2><p>Entre no catálogo, escolha sua área e transforme conhecimento em resultado.</p></div><div><button class="btn-secondary" style="background:white;" onclick="App.navigate('categories')">Ver catálogo</button><button class="btn-primary" onclick="App.requireAuth(()=>App.navigate('library'))">Criar conta</button></div></div></div></div></section>
+
+  <div class="container footer"><div>© 2025 MY EBOOK BOOST. Todos os direitos reservados.</div><div><span class="text-link" onclick="App.showToast('Termos de uso')">Termos</span> | <span class="text-link" onclick="App.showToast('Privacidade')">Privacidade</span></div></div>
+</div>
+
+<!-- CATEGORIES -->
+<div class="screen" id="screen-categories">
+  <div class="container" style="padding: 32px 0;">
+    <button class="btn-ghost" onclick="App.navigate('home')" style="margin-bottom: 24px;">← Voltar</button>
+    <h1 class="section-title">Categorias</h1>
+    <div class="products-grid" id="categoriesGrid"></div>
+  </div>
+</div>
+
+<!-- DETAIL -->
+<div class="screen" id="screen-detail">
+  <div class="container" style="padding: 32px 0;">
+    <button class="btn-ghost" onclick="App.goBack()" style="margin-bottom: 24px;">← Voltar</button>
+    <div class="detail-layout" id="detailContainer"></div>
+    <div><h3 class="section-title" style="font-size: 1.3rem;">Você também pode gostar</h3><div class="products-grid" id="relatedProducts"></div></div>
+  </div>
+</div>
+
+<!-- CHECKOUT -->
+<div class="screen" id="screen-checkout">
+  <div class="container" style="padding: 32px 0;">
+    <button class="btn-ghost" onclick="App.goBack()" style="margin-bottom: 24px;">← Voltar</button>
+    <h1 class="section-title">Finalizar Compra</h1>
+    <div class="checkout-grid">
+      <div id="cartItemsList"></div>
+      <div style="background: var(--surface); border-radius: 28px; padding: 24px;">
+        <h3>Resumo do Pedido</h3>
+        <input type="text" id="couponCode" class="coupon-input" placeholder="Cupom de desconto (BOOST10)">
+        <button class="btn-secondary" style="width: 100%; margin-bottom: 16px;" onclick="App.applyCoupon()">Aplicar Cupom</button>
+        <div id="checkoutSummary"></div>
+        <div id="paymentMethods">
+          <div class="payment-option selected" onclick="App.selectPayment(this, 'pix')"><span>⚡</span> PIX</div>
+          <div class="payment-option" onclick="App.selectPayment(this, 'card')"><span>💳</span> Cartão de Crédito</div>
+          <div class="payment-option" onclick="App.selectPayment(this, 'boleto')"><span>📄</span> Boleto Bancário</div>
+        </div>
+        <div id="cardFields" style="display: none; margin-top: 16px;">
+          <input type="text" placeholder="Número do cartão" class="coupon-input">
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+            <input type="text" placeholder="MM/AA" class="coupon-input">
+            <input type="text" placeholder="CVV" class="coupon-input">
+          </div>
+        </div>
+        <button class="btn-primary" style="width: 100%; margin-top: 20px;" onclick="App.completePurchase()">Confirmar Pagamento</button>
+        <div id="checkoutMessage" style="margin-top: 12px; text-align: center;"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- AUTH -->
+<div class="screen" id="screen-auth">
+  <div class="container" style="padding: 32px 0;">
+    <div class="auth-container">
+      <div class="auth-side">
+        <h2 style="font-family: 'Sora'; font-size: 2rem;">Sua evolução começa aqui</h2>
+        <p>Crie sua conta e tenha acesso a dezenas de e-books premium.</p>
+        <div class="hero-stats" style="margin-top: 32px;"><div class="stat" style="background: rgba(255,255,255,0.1); color: white;"><strong>R$9,90</strong><span>por e-book</span></div></div>
+      </div>
+      <div class="auth-form">
+        <div style="display: flex; gap: 12px; margin-bottom: 24px;">
+          <button class="btn-primary" id="showLoginBtn" style="flex: 1;" onclick="App.showAuthForm('login')">Entrar</button>
+          <button class="btn-secondary" id="showRegisterBtn" style="flex: 1;" onclick="App.showAuthForm('register')">Criar Conta</button>
+        </div>
+        <form id="loginForm" onsubmit="event.preventDefault(); App.handleLogin()">
+          <div class="form-group"><label>E-mail</label><input type="email" id="loginEmail" required></div>
+          <div class="form-group"><label>Senha</label><input type="password" id="loginPassword" required></div>
+          <div style="text-align: right; margin-bottom: 16px;"><span class="text-link" onclick="App.showToast('Instruções enviadas para seu e-mail')">Esqueci minha senha?</span></div>
+          <button type="submit" class="btn-primary" style="width: 100%;">Entrar</button>
+        </form>
+        <form id="registerForm" style="display: none;" onsubmit="event.preventDefault(); App.handleRegister()">
+          <div class="form-group"><label>Nome completo</label><input type="text" id="regName" required></div>
+          <div class="form-group"><label>E-mail</label><input type="email" id="regEmail" required></div>
+          <div class="form-group"><label>Senha</label><input type="password" id="regPassword" required minlength="4"></div>
+          <button type="submit" class="btn-primary" style="width: 100%;">Criar Conta</button>
+        </form>
+        <div id="authMessage" style="margin-top: 16px; text-align: center;"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- LIBRARY -->
+<div class="screen" id="screen-library">
+  <div class="container" style="padding: 32px 0;">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;">
+      <h1 class="section-title">Minha Biblioteca</h1>
+      <select id="librarySort" onchange="App.renderLibrary()" style="padding: 8px 16px; border-radius: 12px; border: 1px solid var(--border); font-family: inherit;">
+        <option value="recent">Mais Recentes</option>
+        <option value="alpha">Ordem Alfabética</option>
+      </select>
+    </div>
+    <div class="products-grid" id="libraryGrid"></div>
+    <div id="emptyLibrary" class="empty-state" style="display: none;"><span>📚</span><h3>Sua biblioteca está vazia</h3><button class="btn-primary" onclick="App.navigate('categories')">Explorar E-books</button></div>
+  </div>
+</div>
+
+<!-- FAVORITES -->
+<div class="screen" id="screen-favorites">
+  <div class="container" style="padding: 32px 0;">
+    <h1 class="section-title">❤️ Favoritos</h1>
+    <div class="products-grid" id="favoritesGrid"></div>
+    <div id="emptyFavs" class="empty-state" style="display: none;"><span>♡</span><h3>Nenhum favorito ainda</h3><button class="btn-primary" onclick="App.navigate('categories')">Explorar E-books</button></div>
+  </div>
+</div>
+
+<!-- PROFILE -->
+<div class="screen" id="screen-profile">
+  <div class="container" style="padding: 32px 0;">
+    <div class="profile-header" id="profileHeader">
+      <div class="avatar" onclick="App.openAvatarModal()">
+        <span id="avatarDisplay">😊</span>
+        <div class="avatar-edit">✏️</div>
+      </div>
+      <div><h2 id="profileName">Usuário</h2><p id="profileEmail">email@exemplo.com</p></div>
+    </div>
+    <div class="profile-stats">
+      <div class="stat-card"><strong id="libraryCount">0</strong><span>E-books</span></div>
+      <div class="stat-card"><strong id="favCount">0</strong><span>Favoritos</span></div>
+    </div>
+    <div class="menu-item" onclick="App.navigate('library')"><span>📖 Minha Biblioteca</span><span>›</span></div>
+    <div class="menu-item" onclick="App.navigate('favorites')"><span>❤️ Meus Favoritos</span><span>›</span></div>
+    <div class="menu-item" onclick="App.openEditProfileModal()"><span>✏️ Editar Perfil</span><span>›</span></div>
+    <div class="menu-item" onclick="App.openChangePasswordModal()"><span>🔒 Alterar Senha</span><span>›</span></div>
+    <div class="menu-item" onclick="App.navigate('settings')"><span>⚙️ Configurações</span><span>›</span></div>
+    <div class="menu-item" style="color: var(--red);" onclick="App.logout()"><span>🚪 Sair da Conta</span><span>›</span></div>
+  </div>
+</div>
+
+<!-- SETTINGS -->
+<div class="screen" id="screen-settings">
+  <div class="container" style="padding: 32px 0;">
+    <button class="btn-ghost" onclick="App.navigate('profile')" style="margin-bottom: 24px;">← Voltar</button>
+    <h1 class="section-title">Configurações</h1>
+    <div class="menu-item" onclick="App.openEditProfileModal()"><span>✏️ Editar Perfil</span><span>›</span></div>
+    <div class="menu-item" onclick="App.openChangePasswordModal()"><span>🔒 Alterar Senha</span><span>›</span></div>
+    <div class="menu-item" onclick="App.openAvatarModal()"><span>🖼️ Trocar Avatar</span><span>›</span></div>
+    <div class="menu-item" onclick="App.showToast('Suporte: suporte@myebookboost.com')"><span>💬 Suporte</span><span>›</span></div>
+    <div class="menu-item" onclick="App.showToast('Termos de uso - Versão Demo')"><span>📋 Termos de Uso</span><span>›</span></div>
+    <div class="menu-item" onclick="App.showToast('Política de Privacidade - Versão Demo')"><span>🔐 Privacidade</span><span>›</span></div>
+  </div>
+</div>
+
+<!-- READER -->
+<div class="screen" id="screen-reader">
+  <div style="position: sticky; top: 0; background: white; z-index: 30; padding: 16px 24px; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 16px;">
+    <button class="btn-ghost" onclick="App.closeReader()" style="padding: 8px 16px;">← Biblioteca</button>
+    <h3 id="readerTitle" style="flex: 1; text-align: center;">E-book</h3>
+    <button class="btn-icon" onclick="App.showToast('Configurações em breve')">⚙️</button>
+  </div>
+  <div class="progress-bar" style="position: sticky; top: 68px;"><div class="progress-fill" id="readerProgressFill"></div></div>
+  <div class="reader-container" id="readerContainer"></div>
+  <div class="reader-nav">
+    <button class="btn-secondary" id="readerPrevBtn" onclick="App.readerPrev()">← Anterior</button>
+    <span id="readerChapterInfo">Capítulo 1 de 5</span>
+    <button class="btn-primary" id="readerNextBtn" onclick="App.readerNext()">Próximo →</button>
+  </div>
+</div>
+
+<!-- MODALS -->
+<div class="modal" id="avatarModal"><div class="modal-content"><h3>Escolha seu Avatar</h3><div style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin: 20px 0;" id="avatarOptions"></div><button class="btn-primary" style="width: 100%;" onclick="App.closeModal('avatarModal')">Fechar</button></div></div>
+<div class="modal" id="editProfileModal"><div class="modal-content"><h3>Editar Perfil</h3><div class="form-group"><label>Nome</label><input type="text" id="editName" class="coupon-input"></div><div class="form-group"><label>E-mail</label><input type="email" id="editEmail" class="coupon-input"></div><button class="btn-primary" style="width: 100%; margin-top: 12px;" onclick="App.saveProfile()">Salvar</button><div id="editProfileMessage" style="margin-top: 12px;"></div></div></div>
+<div class="modal" id="changePasswordModal"><div class="modal-content"><h3>Alterar Senha</h3><div class="form-group"><label>Senha Atual</label><input type="password" id="currentPassword" class="coupon-input"></div><div class="form-group"><label>Nova Senha</label><input type="password" id="newPassword" class="coupon-input"></div><div class="form-group"><label>Confirmar Nova Senha</label><input type="password" id="confirmPassword" class="coupon-input"></div><button class="btn-primary" style="width: 100%;" onclick="App.changePassword()">Alterar</button><div id="changePwdMessage" style="margin-top: 12px;"></div></div></div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  // ============================================
+  // DATA
+  // ============================================
+  const App = {};
+
+  App.categories = [
+    { id: 'educacao', name: 'Educação', icon: '🎓', color: 'linear-gradient(135deg,#6544F5,#7F70FF)', desc: 'Aprenda, ensine e evolua' },
+    { id: 'negocios', name: 'Negócios', icon: '💼', color: 'linear-gradient(135deg,#2A2266,#4B2FD4 50%,#00C2FF)', desc: 'Estratégias para crescer' },
+    { id: 'saude', name: 'Saúde', icon: '🧘', color: 'linear-gradient(135deg,#0E8FB3,#00C2FF 55%,#75E2FF)', desc: 'Cuide do corpo e da mente' },
+    { id: 'tecnologia', name: 'Tecnologia', icon: '💻', color: 'linear-gradient(135deg,#1B163A,#4B2FD4 55%,#A09BFF)', desc: 'Habilidades do futuro' },
+    { id: 'arte', name: 'Arte', icon: '🎨', color: 'linear-gradient(135deg,#7A3BE2,#E563C6)', desc: 'Inspire-se e crie' },
+    { id: 'direito', name: 'Direito', icon: '⚖️', color: 'linear-gradient(135deg,#352761,#6D4DF8 55%,#50C8FF)', desc: 'Conhecimento estratégico' }
+  ];
+
+  App.productTitles = {
+    educacao: ['Ensinar no Século XXI', 'Aprendizado Autodirigido', 'Tecnologias Educacionais', 'Pedagogia Ativa', 'Avaliação Formativa', 'Didática que Engaja'],
+    negocios: ['Planejamento Estratégico', 'Marketing Digital', 'Gestão Financeira', 'Inovação e Criatividade', 'Networking Eficaz', 'Marca Forte'],
+    saude: ['Hábitos que Curam', 'Alimentação Inteligente', 'Sono de Alta Qualidade', 'Produtividade sem Burnout', 'Pilates para Vida Real', 'Gestão do Estresse'],
+    tecnologia: ['IA na Prática', 'Fundamentos de Dados', 'Programação para Iniciantes', 'Product Thinking', 'Cibersegurança', 'Automação que Poupa Horas'],
+    arte: ['Design com Intenção', 'Direção de Arte', 'Branding Visual', 'Criatividade sem Bloqueio', 'Fotografia para Marcas', 'Storytelling Visual'],
+    direito: ['Consultoria Estratégica', 'Argumentação de Impacto', 'Leitura de Contratos', 'Tomada de Decisão', 'Negociação com Clareza', 'Gestão de Clientes']
+  };
+
+  App.products = [];
+  App.categories.forEach(cat => {
+    App.productTitles[cat.id].forEach((title, idx) => {
+      App.products.push({
+        id: `${cat.id}-${idx}`,
+        title: title,
+        category: cat.id,
+        categoryName: cat.name,
+        description: `Um guia completo sobre ${title.toLowerCase()} para profissionais que querem resultados reais.`,
+        price: 9.90,
+        coverGradient: cat.color,
+        rating: (4.5 + (idx % 5) * 0.1).toFixed(1)
+      });
+    });
+  });
+
+  App.readerChapters = [
+    { title: 'Introdução', content: '<p>Bem-vindo a este e-book premium da plataforma MY EBOOK BOOST. Este conteúdo foi cuidadosamente elaborado para oferecer uma leitura prática e objetiva.</p><p>O conhecimento só transforma quando colocado em prática. Prepare-se para absorver o máximo deste material.</p>' },
+    { title: 'Fundamentos', content: '<p>Todo grande resultado começa com uma base sólida. Neste capítulo, exploramos os fundamentos que sustentam qualquer avanço significativo.</p><h3>Os três pilares</h3><p>Consistência, clareza de propósito e capacidade de adaptação são os elementos que se destacam entre os profissionais mais bem-sucedidos.</p>' },
+    { title: 'Estratégias Avançadas', content: '<p>Com os fundamentos bem estabelecidos, chegou a hora de aprofundar. As estratégias deste capítulo foram compiladas a partir das melhores práticas do mercado.</p><h3>Método dos 20% essenciais</h3><p>Baseado no princípio de Pareto, este método propõe identificar quais 20% das suas ações geram 80% dos seus resultados.</p>' },
+    { title: 'Aplicação Prática', content: '<p>Teoria sem prática é apenas informação. Neste capítulo, transformamos o aprendizado em ação com exercícios e planos de implementação.</p><h3>Plano de 30 dias</h3><p>Dias 1-10: Diagnóstico. Dias 11-20: Implementação gradual. Dias 21-30: Consolidação e ajuste.</p>' },
+    { title: 'Próximos Passos', content: '<p>Parabéns por chegar até aqui! A conclusão deste e-book é apenas o início da sua jornada de evolução.</p><p>Explore os outros títulos da plataforma MY EBOOK BOOST para continuar crescendo.</p><p>Obrigado por confiar na nossa plataforma! 🚀</p>' }
+  ];
+
+  // ============================================
+  // STATE
+  // ============================================
+  App.currentUser = null;
+  App.currentScreen = 'home';
+  App.previousScreen = 'home';
+  App.currentProduct = null;
+  App.currentReaderProduct = null;
+  App.readerChapter = 0;
+  App.appliedCoupon = false;
+
+  // ============================================
+  // STORAGE
+  // ============================================
+  App.loadUsers = () => {
+    const data = localStorage.getItem('meb_users');
+    return data ? JSON.parse(data) : [];
+  };
+  App.saveUsers = (users) => localStorage.setItem('meb_users', JSON.stringify(users));
+  App.getSession = () => localStorage.getItem('meb_session');
+  App.setSession = (email) => localStorage.setItem('meb_session', email);
+  App.clearSession = () => localStorage.removeItem('meb_session');
+
+  App.getCurrentUser = () => {
+    const session = App.getSession();
+    if (!session) return null;
+    const users = App.loadUsers();
+    return users.find(u => u.email === session) || null;
+  };
+
+  App.saveUser = (user) => {
+    const users = App.loadUsers();
+    const index = users.findIndex(u => u.email === user.email);
+    if (index >= 0) users[index] = user;
+    else users.push(user);
+    App.saveUsers(users);
+    if (App.getSession() === user.email) App.setSession(user.email);
+  };
+
+  // ============================================
+  // NAVIGATION
+  // ============================================
+  App.navigate = (screen) => {
+    App.previousScreen = App.currentScreen;
+    App.currentScreen = screen;
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    const target = document.getElementById(`screen-${screen}`);
+    if (target) target.classList.add('active');
+
+    document.querySelectorAll('.bnav-item').forEach(b => b.classList.remove('active'));
+    const bnav = Array.from(document.querySelectorAll('.bnav-item')).find(b => b.getAttribute('onclick')?.includes(`'${screen}'`));
+    if (bnav) bnav.classList.add('active');
+
+    const bottomNav = document.getElementById('bottomNav');
+    const headerNav = document.querySelector('.nav');
+    if (bottomNav) bottomNav.style.display = screen === 'reader' ? 'none' : 'flex';
+    if (headerNav) headerNav.style.display = screen === 'reader' ? 'none' : 'flex';
+
+    App.updateNavActions();
+    if (screen === 'home') App.renderHome();
+    if (screen === 'categories') App.renderCategories();
+    if (screen === 'library') App.renderLibrary();
+    if (screen === 'favorites') App.renderFavorites();
+    if (screen === 'profile') App.renderProfile();
+    if (screen === 'checkout') App.renderCheckout();
+  };
+
+  App.goBack = () => App.navigate(App.previousScreen || 'home');
+
+  App.updateNavActions = () => {
+    const user = App.getCurrentUser();
+    const nav = document.getElementById('navActions');
+    if (!nav) return;
+    if (!user) {
+      nav.innerHTML = `<button class="btn-ghost" onclick="App.navigate('auth')">Entrar</button><button class="btn-primary" onclick="App.navigate('categories')">Explorar E-books</button>`;
+    } else {
+      nav.innerHTML = `<button class="btn-ghost" onclick="App.navigate('profile')">${user.name.split(' ')[0]}</button><button class="btn-primary" onclick="App.navigate('categories')">Explorar E-books</button>`;
+    }
+  };
+
+  App.requireAuth = (callback) => {
+    if (App.getCurrentUser()) { if (callback) callback(); return true; }
+    App.navigate('auth');
+    return false;
+  };
+
+  App.showToast = (msg) => {
+    const toast = document.getElementById('toast');
+    toast.textContent = msg;
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 3000);
+  };
+
+  // ============================================
+  // AUTH
+  // ============================================
+  App.showAuthForm = (type) => {
+    const loginForm = document.getElementById('loginForm');
+    const registerForm = document.getElementById('registerForm');
+    const loginBtn = document.getElementById('showLoginBtn');
+    const registerBtn = document.getElementById('showRegisterBtn');
+    if (type === 'login') {
+      loginForm.style.display = 'block';
+      registerForm.style.display = 'none';
+      loginBtn.className = 'btn-primary';
+      registerBtn.className = 'btn-secondary';
+    } else {
+      loginForm.style.display = 'none';
+      registerForm.style.display = 'block';
+      loginBtn.className = 'btn-secondary';
+      registerBtn.className = 'btn-primary';
+    }
+  };
+
+  App.handleLogin = () => {
+    const email = document.getElementById('loginEmail').value.trim().toLowerCase();
+    const password = document.getElementById('loginPassword').value;
+    const users = App.loadUsers();
+    const user = users.find(u => u.email === email && u.password === password);
+    const msgDiv = document.getElementById('authMessage');
+    if (!user) {
+      msgDiv.textContent = 'E-mail ou senha incorretos';
+      msgDiv.style.color = 'var(--red)';
+      return;
+    }
+    App.setSession(email);
+    App.currentUser = user;
+    msgDiv.textContent = 'Login realizado com sucesso!';
+    msgDiv.style.color = 'var(--green)';
+    setTimeout(() => App.navigate('home'), 1000);
+  };
+
+  App.handleRegister = () => {
+    const name = document.getElementById('regName').value.trim();
+    const email = document.getElementById('regEmail').value.trim().toLowerCase();
+    const password = document.getElementById('regPassword').value;
+    const users = App.loadUsers();
+    const msgDiv = document.getElementById('authMessage');
+    if (users.find(u => u.email === email)) {
+      msgDiv.textContent = 'E-mail já cadastrado';
+      msgDiv.style.color = 'var(--red)';
+      return;
+    }
+    const newUser = {
+      name, email, password,
+      library: [],
+      cart: [],
+      favorites: [],
+      readingProgress: {},
+      avatar: '😊'
+    };
+    users.push(newUser);
+    App.saveUsers(users);
+    App.setSession(email);
+    App.currentUser = newUser;
+    msgDiv.textContent = 'Conta criada com sucesso!';
+    msgDiv.style.color = 'var(--green)';
+    setTimeout(() => App.navigate('home'), 1000);
+  };
+
+  App.logout = () => {
+    App.clearSession();
+    App.currentUser = null;
+    App.showToast('Você saiu da conta');
+    App.navigate('home');
+  };
+
+  // ============================================
+  // RENDER FUNCTIONS
+  // ============================================
+  App.renderHome = () => {
+    const catContainer = document.getElementById('homeCategories');
+    if (catContainer) {
+      catContainer.innerHTML = App.categories.map(cat => `
+        <div class="category-card" style="background:${cat.color}" onclick="App.openCategory('${cat.id}')">
+          <div class="category-icon">${cat.icon}</div>
+          <h3>${cat.name}</h3>
+          <p>${cat.desc}</p>
+        </div>
+      `).join('');
+    }
+
+    const productsContainer = document.getElementById('homeProducts');
+    if (productsContainer) {
+      productsContainer.innerHTML = App.products.slice(0, 8).map(p => App.renderProductCard(p)).join('');
+    }
+  };
+
+  App.renderProductCard = (p) => {
+    const user = App.getCurrentUser();
+    const owned = user?.library?.includes(p.id);
+    return `
+      <div class="product-card" onclick="App.openProduct('${p.id}')">
+        <div class="product-cover" style="background:${p.coverGradient}">
+          <div style="position: relative; z-index: 1;"><small>${p.categoryName}</small><strong style="display: block; margin-top: 4px;">${p.title}</strong></div>
+        </div>
+        <div class="product-info">
+          <span class="badge-sm">⭐ ${p.rating}</span>
+          <h3>${p.title}</h3>
+          <p>${p.description.substring(0, 60)}...</p>
+          <div class="price-row">
+            <span class="price">R$ 9,90</span>
+            ${owned ? '<span style="color: var(--green); font-size: 0.8rem;">✓ Comprado</span>' : '<button class="btn-secondary" style="padding: 8px 16px;" onclick="event.stopPropagation(); App.openProduct(\''+p.id+'\')">Comprar</button>'}
+          </div>
+        </div>
+      </div>
+    `;
+  };
+
+  App.renderCategories = () => {
+    const container = document.getElementById('categoriesGrid');
+    if (container) {
+      container.innerHTML = App.categories.map(cat => `
+        <div class="category-card" style="background:${cat.color}; cursor: pointer;" onclick="App.openCategory('${cat.id}')">
+          <div class="category-icon">${cat.icon}</div>
+          <h3>${cat.name}</h3>
+          <p>${cat.desc}</p>
+          <div style="margin-top: 16px; font-size: 0.8rem;">→ ${App.productTitles[cat.id].length} e-books</div>
+        </div>
+      `).join('');
+    }
+  };
+
+  App.openCategory = (catId) => {
+    const category = App.categories.find(c => c.id === catId);
+    const catProducts = App.products.filter(p => p.category === catId);
+    const container = document.getElementById('categoriesGrid');
+    if (container) {
+      container.innerHTML = `
+        <button class="btn-ghost" style="margin-bottom: 24px;" onclick="App.renderCategories()">← Voltar para categorias</button>
+        <h2 class="section-title">${category.name}</h2>
+        <div class="products-grid">${catProducts.map(p => App.renderProductCard(p)).join('')}</div>
+      `;
+    }
+  };
+
+  App.openProduct = (productId) => {
+    App.currentProduct = App.products.find(p => p.id === productId);
+    if (!App.currentProduct) return;
+
+    const detailContainer = document.getElementById('detailContainer');
+    const user = App.getCurrentUser();
+    const owned = user?.library?.includes(App.currentProduct.id);
+    const isFav = user?.favorites?.includes(App.currentProduct.id);
+
+    if (detailContainer) {
+      detailContainer.innerHTML = `
+        <div class="detail-cover" style="background: ${App.currentProduct.coverGradient}">
+          <div><small>${App.currentProduct.categoryName}</small><h2 style="font-size: 1.8rem;">${App.currentProduct.title}</h2><span>${App.currentProduct.description}</span></div>
+        </div>
+        <div>
+          <span class="badge-sm">⭐ ${App.currentProduct.rating}</span>
+          <h1 style="font-family: 'Sora'; margin: 16px 0 8px;">${App.currentProduct.title}</h1>
+          <p style="color: var(--muted); line-height: 1.7;">${App.currentProduct.description}</p>
+          <div class="feature-list">
+            <div class="feature-item">✔ Leitura prática e objetiva</div>
+            <div class="feature-item">✔ Acesso vitalício</div>
+            <div class="feature-item">✔ Marcador de progresso</div>
+          </div>
+          <div style="margin: 24px 0;">
+            <span class="price" style="font-size: 2rem;">R$ 9,90</span>
+            <div style="color: var(--muted); font-size: 0.85rem;">Acesso vitalício · Leitura no app</div>
+          </div>
+          <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+            ${owned ? '<button class="btn-primary" onclick="App.openReaderFromDetail()">Ler Agora</button>' : '<button class="btn-primary" onclick="App.buyProduct()">Comprar agora — R$ 9,90</button>'}
+            <button class="btn-secondary" onclick="App.addToCart()">Adicionar ao carrinho</button>
+            <button class="btn-icon" onclick="App.toggleFavorite()">${isFav ? '❤️' : '♡'}</button>
+          </div>
+          <div id="detailMessage" style="margin-top: 16px;"></div>
+        </div>
+      `;
+    }
+
+    const related = App.products.filter(p => p.category === App.currentProduct.category && p.id !== App.currentProduct.id).slice(0, 4);
+    const relatedContainer = document.getElementById('relatedProducts');
+    if (relatedContainer) {
+      relatedContainer.innerHTML = related.map(p => App.renderProductCard(p)).join('');
+    }
+    App.navigate('detail');
+  };
+
+  App.buyProduct = () => {
+    if (!App.requireAuth()) return;
+    const user = App.getCurrentUser();
+    if (!user.cart) user.cart = [];
+    if (!user.cart.includes(App.currentProduct.id)) {
+      user.cart.push(App.currentProduct.id);
+      App.saveUser(user);
+      App.showToast('Adicionado ao carrinho!');
+    }
+    App.navigate('checkout');
+  };
+
+  App.addToCart = () => {
+    if (!App.requireAuth()) return;
+    const user = App.getCurrentUser();
+    if (!user.cart) user.cart = [];
+    if (user.cart.includes(App.currentProduct.id)) {
+      App.showToast('Já está no carrinho');
+      return;
+    }
+    user.cart.push(App.currentProduct.id);
+    App.saveUser(user);
+    App.showToast('Adicionado ao carrinho! 🛒');
+  };
+
+  App.toggleFavorite = () => {
+    if (!App.requireAuth()) return;
+    const user = App.getCurrentUser();
+    if (!user.favorites) user.favorites = [];
+    const idx = user.favorites.indexOf(App.currentProduct.id);
+    if (idx >= 0) user.favorites.splice(idx, 1);
+    else user.favorites.push(App.currentProduct.id);
+    App.saveUser(user);
+    App.openProduct(App.currentProduct.id);
+    App.showToast(idx >= 0 ? 'Removido dos favoritos' : 'Adicionado aos favoritos ❤️');
+  };
+
+  // ============================================
+  // CHECKOUT
+  // ============================================
+  App.renderCheckout = () => {
+    const user = App.getCurrentUser();
+    const cartContainer = document.getElementById('cartItemsList');
+    if (!user || !user.cart?.length) {
+      if (cartContainer) {
+        cartContainer.innerHTML = '<div class="empty-state"><span>🛒</span><h3>Carrinho vazio</h3><button class="btn-primary" onclick="App.navigate(\'categories\')">Explorar E-books</button></div>';
+      }
+      document.getElementById('checkoutSummary').innerHTML = '';
+      return;
+    }
+    const cartProducts = user.cart.map(id => App.products.find(p => p.id === id));
+    if (cartContainer) {
+      cartContainer.innerHTML = cartProducts.map(p => `
+        <div class="cart-item">
+          <div><strong>${p.title}</strong><div style="font-size: 0.8rem;">${p.categoryName}</div></div>
+          <div><span class="price">R$ 9,90</span><button class="btn-ghost" style="margin-left: 12px;" onclick="App.removeFromCart('${p.id}')">✕</button></div>
+        </div>
+      `).join('');
+    }
+    App.updateCheckoutSummary();
+  };
+
+  App.updateCheckoutSummary = () => {
+    const user = App.getCurrentUser();
+    const subtotal = (user?.cart?.length || 0) * 9.90;
+    const discount = App.appliedCoupon ? subtotal * 0.1 : 0;
+    const total = subtotal - discount;
+    const summaryDiv = document.getElementById('checkoutSummary');
+    if (summaryDiv) {
+      summaryDiv.innerHTML = `
+        <div style="display: flex; justify-content: space-between; margin: 8px 0;"><span>Subtotal</span><span>R$ ${subtotal.toFixed(2).replace('.', ',')}</span></div>
+        ${App.appliedCoupon ? `<div style="display: flex; justify-content: space-between; margin: 8px 0; color: var(--green);"><span>Desconto (BOOST10)</span><span>-R$ ${discount.toFixed(2).replace('.', ',')}</span></div>` : ''}
+        <div style="border-top: 1px solid var(--border); margin: 12px 0;"></div>
+        <div style="display: flex; justify-content: space-between; font-weight: 800; font-size: 1.2rem;"><span>Total</span><span>R$ ${total.toFixed(2).replace('.', ',')}</span></div>
+      `;
+    }
+  };
+
+  App.applyCoupon = () => {
+    const code = document.getElementById('couponCode').value.trim().toUpperCase();
+    if (code === 'BOOST10') {
+      App.appliedCoupon = true;
+      App.showToast('Cupom aplicado! 10% de desconto');
+      App.updateCheckoutSummary();
+    } else {
+      App.showToast('Cupom inválido');
+    }
+  };
+
+  App.selectPayment = (el, method) => {
+    document.querySelectorAll('.payment-option').forEach(opt => opt.classList.remove('selected'));
+    el.classList.add('selected');
+    const cardFields = document.getElementById('cardFields');
+    if (cardFields) cardFields.style.display = method === 'card' ? 'block' : 'none';
+  };
+
+  App.removeFromCart = (productId) => {
+    const user = App.getCurrentUser();
+    if (user) {
+      user.cart = user.cart.filter(id => id !== productId);
+      App.saveUser(user);
+      App.renderCheckout();
+    }
+  };
+
+  App.completePurchase = () => {
+    const user = App.getCurrentUser();
+    if (!user?.cart?.length) {
+      App.showToast('Carrinho vazio');
+      return;
+    }
+    if (!user.library) user.library = [];
+    user.cart.forEach(id => {
+      if (!user.library.includes(id)) user.library.push(id);
+      if (!user.readingProgress) user.readingProgress = {};
+      if (!user.readingProgress[id]) user.readingProgress[id] = 0;
+    });
+    user.cart = [];
+    App.appliedCoupon = false;
+    App.saveUser(user);
+    App.showToast('🎉 Compra realizada com sucesso! E-books na sua biblioteca.');
+    App.navigate('library');
+  };
+
+  // ============================================
+  // LIBRARY
+  // ============================================
+  App.renderLibrary = () => {
+    const user = App.getCurrentUser();
+    const container = document.getElementById('libraryGrid');
+    const empty = document.getElementById('emptyLibrary');
+    if (!user || !user.library?.length) {
+      if (container) container.innerHTML = '';
+      if (empty) empty.style.display = 'block';
+      return;
+    }
+    if (empty) empty.style.display = 'none';
+    const sort = document.getElementById('librarySort')?.value || 'recent';
+    let libProducts = user.library.map(id => App.products.find(p => p.id === id)).filter(Boolean);
+    if (sort === 'alpha') libProducts.sort((a, b) => a.title.localeCompare(b.title));
+    if (container) {
+      container.innerHTML = libProducts.map(p => {
+        const progress = user.readingProgress?.[p.id] || 0;
+        const pct = Math.round((progress / App.readerChapters.length) * 100);
+        return `
+          <div class="product-card">
+            <div class="product-cover" style="background: ${p.coverGradient}">
+              <div><small>${p.categoryName}</small><strong>${p.title}</strong></div>
+            </div>
+            <div class="product-info">
+              <div style="height: 4px; background: var(--border); border-radius: 4px; margin-bottom: 8px;"><div style="width: ${pct}%; height: 4px; background: var(--grad); border-radius: 4px;"></div></div>
+              <div style="font-size: 0.7rem; color: var(--muted); margin-bottom: 12px;">${pct}% lido</div>
+              <button class="btn-primary" style="width: 100%; padding: 10px;" onclick="App.openReader('${p.id}')">${progress > 0 ? 'Continuar Leitura' : 'Começar a Ler'}</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+  };
+
+  // ============================================
+  // FAVORITES
+  // ============================================
+  App.renderFavorites = () => {
+    const user = App.getCurrentUser();
+    const container = document.getElementById('favoritesGrid');
+    const empty = document.getElementById('emptyFavs');
+    if (!user || !user.favorites?.length) {
+      if (container) container.innerHTML = '';
+      if (empty) empty.style.display = 'block';
+      return;
+    }
+    if (empty) empty.style.display = 'none';
+    const favProducts = user.favorites.map(id => App.products.find(p => p.id === id)).filter(Boolean);
+    if (container) {
+      container.innerHTML = favProducts.map(p => App.renderProductCard(p)).join('');
+    }
+  };
+
+  // ============================================
+  // PROFILE
+  // ============================================
+  App.renderProfile = () => {
+    const user = App.getCurrentUser();
+    if (!user) {
+      App.navigate('auth');
+      return;
+    }
+    const nameEl = document.getElementById('profileName');
+    const emailEl = document.getElementById('profileEmail');
+    const avatarEl = document.getElementById('avatarDisplay');
+    const libraryCountEl = document.getElementById('libraryCount');
+    const favCountEl = document.getElementById('favCount');
+    if (nameEl) nameEl.textContent = user.name;
+    if (emailEl) emailEl.textContent = user.email;
+    if (avatarEl) avatarEl.textContent = user.avatar || '😊';
+    if (libraryCountEl) libraryCountEl.textContent = user.library?.length || 0;
+    if (favCountEl) favCountEl.textContent = user.favorites?.length || 0;
+  };
+
+  // ============================================
+  // READER
+  // ============================================
+  App.openReader = (productId) => {
+    if (!App.requireAuth()) return;
+    const user = App.getCurrentUser();
+    if (!user.library?.includes(productId)) {
+      App.showToast('Você precisa comprar este e-book primeiro');
+      return;
+    }
+    App.currentReaderProduct = App.products.find(p => p.id === productId);
+    App.readerChapter = user.readingProgress?.[productId] || 0;
+    const titleEl = document.getElementById('readerTitle');
+    if (titleEl) titleEl.textContent = App.currentReaderProduct.title;
+    App.renderReaderChapter();
+    App.navigate('reader');
+  };
+
+  App.openReaderFromDetail = () => {
+    if (App.currentProduct) App.openReader(App.currentProduct.id);
+  };
+
+  App.renderReaderChapter = () => {
+    const ch = App.readerChapters[App.readerChapter];
+    const container = document.getElementById('readerContainer');
+    if (container) {
+      container.innerHTML = `
+        <div class="reader-chapter">Capítulo ${App.readerChapter + 1}: ${ch.title}</div>
+        <div class="reader-text">${ch.content}</div>
+      `;
+    }
+    const pct = ((App.readerChapter + 1) / App.readerChapters.length) * 100;
+    const fillEl = document.getElementById('readerProgressFill');
+    if (fillEl) fillEl.style.width = pct + '%';
+    const infoEl = document.getElementById('readerChapterInfo');
+    if (infoEl) infoEl.textContent = `Capítulo ${App.readerChapter + 1} de ${App.readerChapters.length}`;
+
+    const user = App.getCurrentUser();
+    if (user && App.currentReaderProduct) {
+      if (!user.readingProgress) user.readingProgress = {};
+      user.readingProgress[App.currentReaderProduct.id] = App.readerChapter + 1;
+      App.saveUser(user);
+    }
+  };
+
+  App.readerNext = () => {
+    if (App.readerChapter < App.readerChapters.length - 1) {
+      App.readerChapter++;
+      App.renderReaderChapter();
+    } else {
+      App.showToast('🎉 Parabéns! Você concluiu este e-book!');
+      App.closeReader();
+    }
+  };
+
+  App.readerPrev = () => {
+    if (App.readerChapter > 0) {
+      App.readerChapter--;
+      App.renderReaderChapter();
+    }
+  };
+
+  App.closeReader = () => {
+    App.navigate('library');
+  };
+
+  // ============================================
+  // MODALS
+  // ============================================
+  App.openAvatarModal = () => {
+    const options = ['😊', '😎', '🤩', '🧠', '🦊', '🐼', '🦁', '🐸', '🚀', '🎨', '⚡', '🔥', '🌟', '💎'];
+    const container = document.getElementById('avatarOptions');
+    if (container) {
+      container.innerHTML = options.map(em => `<button style="font-size: 2rem; padding: 12px; border-radius: 16px; cursor: pointer;" onclick="App.setAvatar('${em}')">${em}</button>`).join('');
+    }
+    document.getElementById('avatarModal').classList.add('open');
+  };
+
+  App.setAvatar = (emoji) => {
+    const user = App.getCurrentUser();
+    if (user) {
+      user.avatar = emoji;
+      App.saveUser(user);
+      App.renderProfile();
+      App.showToast('Avatar atualizado!');
+    }
+    App.closeModal('avatarModal');
+  };
+
+  App.openEditProfileModal = () => {
+    const user = App.getCurrentUser();
+    if (user) {
+      const nameInput = document.getElementById('editName');
+      const emailInput = document.getElementById('editEmail');
+      if (nameInput) nameInput.value = user.name;
+      if (emailInput) emailInput.value = user.email;
+    }
+    document.getElementById('editProfileModal').classList.add('open');
+  };
+
+  App.saveProfile = () => {
+    const user = App.getCurrentUser();
+    if (user) {
+      const nameInput = document.getElementById('editName');
+      const emailInput = document.getElementById('editEmail');
+      if (nameInput) user.name = nameInput.value;
+      if (emailInput) user.email = emailInput.value;
+      App.saveUser(user);
+      App.showToast('Perfil atualizado!');
+      App.closeModal('editProfileModal');
+      App.renderProfile();
+    }
+  };
+
+  App.openChangePasswordModal = () => {
+    document.getElementById('changePasswordModal').classList.add('open');
+  };
+
+  App.changePassword = () => {
+    const user = App.getCurrentUser();
+    const current = document.getElementById('currentPassword').value;
+    const newPwd = document.getElementById('newPassword').value;
+    const confirm = document.getElementById('confirmPassword').value;
+    if (user.password !== current) {
+      App.showToast('Senha atual incorreta');
+      return;
+    }
+    if (newPwd.length < 4) {
+      App.showToast('Nova senha deve ter pelo menos 4 caracteres');
+      return;
+    }
+    if (newPwd !== confirm) {
+      App.showToast('As senhas não coincidem');
+      return;
+    }
+    user.password = newPwd;
+    App.saveUser(user);
+    App.showToast('Senha alterada com sucesso!');
+    App.closeModal('changePasswordModal');
+    document.getElementById('currentPassword').value = '';
+    document.getElementById('newPassword').value = '';
+    document.getElementById('confirmPassword').value = '';
+  };
+
+  App.closeModal = (id) => {
+    document.getElementById(id).classList.remove('open');
+  };
+
+  // Close modals on outside click
+  document.querySelectorAll('.modal').forEach(modal => {
+    modal.addEventListener('click', e => {
+      if (e.target === modal) modal.classList.remove('open');
+    });
+  });
+
+  // ============================================
+  // INIT
+  // ============================================
+  App.renderHome();
+  App.updateNavActions();
+</script>
+</body>
+</html>
